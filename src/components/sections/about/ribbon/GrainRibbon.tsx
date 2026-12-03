@@ -8,8 +8,13 @@ function GrainMark() {
   );
 }
 
-// A tilted band that scrolls the words in ribbonContent forever. Hovering pauses it.
-export default function GrainRibbon() {
+type GrainRibbonProps = {
+  // The words to scroll. Leave it out to use the ones in ribbonContent.
+  words?: string[];
+};
+
+// A tilted band that scrolls words forever. Hovering pauses it.
+export default function GrainRibbon({ words = ribbonWords }: GrainRibbonProps) {
   return (
     <div className="relative z-10 -mt-10 overflow-x-clip py-6">
       <div className="-mx-[5%] -rotate-2 bg-brand-ink py-4 shadow-[0_18px_30px_-18px_rgba(20,38,27,0.7)] sm:py-5">
@@ -17,7 +22,7 @@ export default function GrainRibbon() {
           {/* Two copies side by side, so the loop has no gap when it starts over. */}
           {[0, 1].map((copy) => (
             <ul key={copy} aria-hidden={copy === 1} className="flex shrink-0 items-center">
-              {ribbonWords.map((word) => (
+              {words.map((word) => (
                 <li key={word} className="flex items-center">
                   <span className="px-6 font-display text-2xl whitespace-nowrap text-brand-wheat italic sm:px-9 sm:text-4xl">
                     {word}

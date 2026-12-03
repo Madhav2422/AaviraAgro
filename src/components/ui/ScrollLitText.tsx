@@ -6,12 +6,19 @@ type ScrollLitTextProps = {
   text: string;
   // Words to show in gold italics, written without punctuation.
   highlight?: string[];
+  // How the highlighted words look. Gold italics by default; pick a lighter colour on dark.
+  highlightClassName?: string;
   className?: string;
 };
 
 // A paragraph whose words light up one by one as it scrolls up the screen.
 // The fading is done in globals.css (.scroll-lit); this only tracks the scroll.
-export default function ScrollLitText({ text, highlight = [], className }: ScrollLitTextProps) {
+export default function ScrollLitText({
+  text,
+  highlight = [],
+  highlightClassName = "text-brand-gold italic",
+  className,
+}: ScrollLitTextProps) {
   const ref = useRef<HTMLParagraphElement>(null);
   const words = text.split(" ");
 
@@ -55,7 +62,7 @@ export default function ScrollLitText({ text, highlight = [], className }: Scrol
           <span
             key={index}
             style={{ "--i": index } as CSSProperties}
-            className={isHighlighted ? "text-brand-gold italic" : undefined}
+            className={isHighlighted ? highlightClassName : undefined}
           >
             {word}{" "}
           </span>

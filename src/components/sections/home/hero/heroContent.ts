@@ -36,6 +36,7 @@ export type GrainPile = {
 export const grainPiles: GrainPile[] = [
   {
     label: "Wheat",
+    href: "/products#grain-range",
     image: "/images/grains/heaps/wheat.webp",
     imageHeight: 550,
     peak: 0.485,
@@ -47,6 +48,7 @@ export const grainPiles: GrainPile[] = [
   },
   {
     label: "Rice",
+    href: "/products#grain-range",
     image: "/images/grains/heaps/rice.webp",
     imageHeight: 554,
     peak: 0.496,
@@ -58,6 +60,7 @@ export const grainPiles: GrainPile[] = [
   },
   {
     label: "Kabuli Chana",
+    href: "/products#grain-range",
     image: "/images/grains/heaps/kabuli-chana.webp",
     imageHeight: 570,
     peak: 0.487,

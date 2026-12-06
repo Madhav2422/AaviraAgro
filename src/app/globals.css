@@ -639,7 +639,375 @@ body {
   block-size: auto;
 }
 
+/* Products page: a gold line across the top of the screen that grows as the page scrolls.
+   Only in browsers that can tie an animation to the scroll; elsewhere it stays hidden. */
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: fixed;
+    z-index: 60;
+    inset: 0 0 auto;
+    height: 3px;
+    transform-origin: left;
+    background: linear-gradient(90deg, var(--brand-gold-deep), var(--brand-wheat));
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+/* Products page: the layers inside a PointerDepth move with the mouse, the ones with a
+   bigger --depth (in pixels) further. */
+.depth-layer {
+  translate: calc(var(--mx, 0) * var(--depth, 0) * 1px) calc(var(--my, 0) * var(--depth, 0) * 1px);
+  transition: translate 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* A loose bean floating up and down and turning a little, each on its own timing. */
+.bean-drift {
+  animation: bean-drift var(--drift-time, 6s) ease-in-out var(--drift-delay, 0s) infinite alternate;
+}
+
+@keyframes bean-drift {
+  from {
+    translate: 0 0;
+    rotate: -12deg;
+  }
+  to {
+    translate: 0 -16px;
+    rotate: 16deg;
+  }
+}
+
+/* The dashed ring that turns slowly around the soyabean plant. */
+.ring-turn {
+  animation: sun-turn 60s linear infinite;
+}
+
+/* A band of light that runs along the soyabean bar every few seconds, once it has filled. */
+.bar-shine {
+  left: -25%;
+  background: linear-gradient(100deg, transparent, rgba(255, 248, 220, 0.5), transparent);
+  animation: bar-shine 4.5s cubic-bezier(0.45, 0, 0.25, 1) 2.2s infinite;
+}
+
+[data-reveal="waiting"] .bar-shine {
+  animation: none;
+  opacity: 0;
+}
+
+@keyframes bar-shine {
+  from {
+    translate: 0 0;
+  }
+  45%,
+  to {
+    translate: 500% 0;
+  }
+}
+
+/* Cattle feed cards: a soft gold light under the mouse. FeedList sets --spot-x and --spot-y. */
+.feed-spot {
+  opacity: 0;
+  background: radial-gradient(
+    16rem circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(228, 192, 106, 0.3),
+    transparent 70%
+  );
+  transition: opacity 0.4s;
+}
+
+.feed-card:hover .feed-spot {
+  opacity: 1;
+}
+
+/* Products page: a photo settles from a slight zoom while reveal-fill uncovers it. */
+[data-reveal="waiting"] .reveal-settle {
+  scale: 1.18;
+}
+
+[data-reveal="shown"] .reveal-settle {
+  animation: settle 2.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes settle {
+  from {
+    scale: 1.18;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+/* Home page: the product sacks. They start as one stack and fan out when the section scrolls
+   into view. ProductsPreview sets where each one lands with --fan-x, --fan-y and --fan-rotate. */
+.pack-fan-card {
+  translate: var(--fan-x) var(--fan-y);
+  rotate: var(--fan-rotate);
+}
+
+[data-reveal="waiting"] .pack-fan-card {
+  opacity: 0;
+  translate: 0 18%;
+  rotate: 0deg;
+}
+
+[data-reveal="shown"] .pack-fan-card {
+  animation: fan-out 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fan-out {
+  from {
+    opacity: 0;
+    translate: 0 18%;
+    rotate: 0deg;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    translate: var(--fan-x) var(--fan-y);
+    rotate: var(--fan-rotate);
+  }
+}
+
+/* Each sack bobs gently, a little out of step with the others. */
+.pack-float {
+  animation: pack-float 6s ease-in-out infinite;
+}
+
+@keyframes pack-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -3%;
+  }
+}
+
+/* The words around the "View all products" badge turn slowly. */
+.badge-spin {
+  animation: sun-turn 14s linear infinite;
+}
+
+/* Leadership: a leader's cover. Deep green with a warm light behind the leader's head, fine
+   gold rays, the first name in gold, and a shade that fades the photo out at the bottom. A
+   cover without a photo centres its light on the name. */
+.leader-cover {
+  container-type: inline-size;
+  background:
+    radial-gradient(ellipse 62% 46% at 46% 34%, rgb(228 192 106 / 0.22), transparent 70%),
+    radial-gradient(ellipse 130% 95% at 50% 25%, #26442f 0%, #182d20 48%, #0d1912 100%);
+}
+
+.leader-cover-plain {
+  background:
+    radial-gradient(ellipse 62% 46% at 50% 40%, rgb(228 192 106 / 0.2), transparent 70%),
+    radial-gradient(ellipse 130% 95% at 50% 30%, #26442f 0%, #182d20 48%, #0d1912 100%);
+}
+
+.leader-cover-rays {
+  background: repeating-conic-gradient(rgb(240 212 140 / 0.1) 0deg 1.2deg, transparent 1.2deg 7.5deg);
+  mask: radial-gradient(closest-side, #000 8%, transparent 62%);
+}
+
+.leader-cover-gold {
+  color: transparent;
+  background: linear-gradient(178deg, #fbecb8 0%, #e9c76f 34%, #b8892a 70%, #7d5a12 100%);
+  background-clip: text;
+}
+
+.leader-cover-shade {
+  background: linear-gradient(
+    to top,
+    #0d1912 0%,
+    rgb(13 25 18 / 0.94) 13%,
+    rgb(13 25 18 / 0.45) 28%,
+    transparent 42%
+  );
+}
+
+.leader-cover-diamond {
+  background: rgb(228 192 106 / 0.75);
+  outline: 1px solid rgb(228 192 106 / 0.45);
+  outline-offset: 1.4cqw;
+}
+
+/* As a cover scrolls into view, its rays turn into place, the name rises and the leader steps
+   up in front of it. LeaderCover sets --cover-delay so the second cover follows the first. */
+[data-reveal="waiting"] .cover-rays {
+  opacity: 0;
+  rotate: -20deg;
+}
+
+[data-reveal="waiting"] .cover-rise {
+  opacity: 0;
+  translate: 0 8cqw;
+}
+
+[data-reveal="waiting"] .cover-step {
+  opacity: 0;
+  translate: 0 7%;
+}
+
+[data-reveal="waiting"] .cover-fade {
+  opacity: 0;
+}
+
+[data-reveal="shown"] .cover-rays {
+  animation: cover-rays 2.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--cover-delay);
+}
+
+[data-reveal="shown"] .cover-rise {
+  animation: cover-rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--cover-delay) + 250ms);
+}
+
+[data-reveal="shown"] .cover-step {
+  animation: cover-step 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--cover-delay) + 450ms);
+}
+
+[data-reveal="shown"] .cover-fade {
+  animation: cover-fade 1s ease-out both;
+  animation-delay: calc(var(--cover-delay) + 800ms);
+}
+
+@keyframes cover-rays {
+  from {
+    opacity: 0;
+    rotate: -20deg;
+  }
+  to {
+    opacity: 1;
+    rotate: 0deg;
+  }
+}
+
+@keyframes cover-rise {
+  from {
+    opacity: 0;
+    translate: 0 8cqw;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes cover-step {
+  from {
+    opacity: 0;
+    translate: 0 7%;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes cover-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* On hover the leader comes a little closer, the name sinks back and the rays turn. */
+.cover-lift {
+  transform-origin: 50% 100%;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .leader-cover .cover-lift,
+  .leader-cover .cover-name,
+  .leader-cover .cover-rays {
+    transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .leader-cover:hover .cover-lift {
+    transform: translateY(-1.5%) scale(1.03);
+  }
+
+  .leader-cover:hover .cover-name {
+    transform: translateY(6%);
+  }
+
+  .leader-cover:hover .cover-rays {
+    transform: rotate(8deg);
+  }
+}
+
+/* Leadership page: the coin rolling along the years. YearRoll moves the coin, its shadow and
+   the gold copy of the year with transforms each frame; until then the coin waits at the
+   first year and the gold copy is out of sight. */
+.year-roll {
+  --coin: clamp(2.75rem, 5vw, 4.25rem);
+}
+
+.year-roll-coin,
+.year-roll-shadow {
+  left: 0;
+  translate: -50% 0;
+  will-change: transform;
+}
+
+.year-roll-fill {
+  transform: translate3d(-100%, 0, 0);
+  will-change: transform;
+}
+
+.year-roll-fill-text {
+  transform: translate3d(100%, 0, 0);
+  will-change: transform;
+}
+
+/* A year and its mark turn gold as the coin reaches them. */
+.year-lit {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.year-mark[data-lit] .year-lit {
+  opacity: 1;
+}
+
+.year-roll-caption {
+  opacity: 0;
+  translate: 0 0.75rem;
+  transition:
+    opacity 0.9s,
+    translate 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.year-roll[data-done] .year-roll-caption {
+  opacity: 1;
+  translate: 0 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .bean-drift,
+  .ring-turn,
+  .bar-shine,
+  .pack-float,
+  .badge-spin,
   .logo-coin-spin,
   .wheat-sway,
   .wheat-grow,
@@ -658,6 +1026,10 @@ body {
   .sprout-pollen,
   .map-pulse {
     display: none;
+  }
+
+  .depth-layer {
+    transition: none;
   }
 
   .faq-item::details-content {

@@ -804,154 +804,61 @@ body {
   animation: sun-turn 14s linear infinite;
 }
 
-/* Leadership: a leader's cover. Deep green with a warm light behind the leader's head, fine
-   gold rays, the first name in gold, and a shade that fades the photo out at the bottom. A
-   cover without a photo centres its light on the name. */
-.leader-cover {
+/* Leadership: a leader's photo in a wide frame. Until a photo is added, the frame shows the
+   leader's name in gold on deep green. */
+.leader-photo-plain {
   container-type: inline-size;
-  background:
-    radial-gradient(ellipse 62% 46% at 46% 34%, rgb(228 192 106 / 0.22), transparent 70%),
-    radial-gradient(ellipse 130% 95% at 50% 25%, #26442f 0%, #182d20 48%, #0d1912 100%);
+  background: radial-gradient(ellipse 70% 65% at 50% 45%, #22402b 0%, #172c1f 55%, #0f1d14 100%);
 }
 
-.leader-cover-plain {
-  background:
-    radial-gradient(ellipse 62% 46% at 50% 40%, rgb(228 192 106 / 0.2), transparent 70%),
-    radial-gradient(ellipse 130% 95% at 50% 30%, #26442f 0%, #182d20 48%, #0d1912 100%);
-}
-
-.leader-cover-rays {
-  background: repeating-conic-gradient(rgb(240 212 140 / 0.1) 0deg 1.2deg, transparent 1.2deg 7.5deg);
-  mask: radial-gradient(closest-side, #000 8%, transparent 62%);
-}
-
-.leader-cover-gold {
+.leader-photo-gold {
   color: transparent;
   background: linear-gradient(178deg, #fbecb8 0%, #e9c76f 34%, #b8892a 70%, #7d5a12 100%);
   background-clip: text;
 }
 
-.leader-cover-shade {
-  background: linear-gradient(
-    to top,
-    #0d1912 0%,
-    rgb(13 25 18 / 0.94) 13%,
-    rgb(13 25 18 / 0.45) 28%,
-    transparent 42%
-  );
-}
-
-.leader-cover-diamond {
-  background: rgb(228 192 106 / 0.75);
+.leader-photo-diamond {
+  background: rgb(228 192 106 / 0.8);
   outline: 1px solid rgb(228 192 106 / 0.45);
-  outline-offset: 1.4cqw;
+  outline-offset: 0.8cqw;
 }
 
-/* As a cover scrolls into view, its rays turn into place, the name rises and the leader steps
-   up in front of it. LeaderCover sets --cover-delay so the second cover follows the first. */
-[data-reveal="waiting"] .cover-rays {
+/* As it scrolls into view, the photo settles from a slight zoom and the gold line around it
+   closes in. Both move by transforms only. */
+[data-reveal="waiting"] .leader-photo-settle {
+  scale: 1.08;
+}
+
+[data-reveal="waiting"] .leader-photo-line {
   opacity: 0;
-  rotate: -20deg;
+  scale: 1.04;
 }
 
-[data-reveal="waiting"] .cover-rise {
-  opacity: 0;
-  translate: 0 8cqw;
+[data-reveal="shown"] .leader-photo-settle {
+  animation: leader-photo-settle 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-[data-reveal="waiting"] .cover-step {
-  opacity: 0;
-  translate: 0 7%;
+[data-reveal="shown"] .leader-photo-line {
+  animation: leader-photo-line 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
 }
 
-[data-reveal="waiting"] .cover-fade {
-  opacity: 0;
+@keyframes leader-photo-settle {
+  from {
+    scale: 1.08;
+  }
+  to {
+    scale: 1;
+  }
 }
 
-[data-reveal="shown"] .cover-rays {
-  animation: cover-rays 2.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: var(--cover-delay);
-}
-
-[data-reveal="shown"] .cover-rise {
-  animation: cover-rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--cover-delay) + 250ms);
-}
-
-[data-reveal="shown"] .cover-step {
-  animation: cover-step 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(var(--cover-delay) + 450ms);
-}
-
-[data-reveal="shown"] .cover-fade {
-  animation: cover-fade 1s ease-out both;
-  animation-delay: calc(var(--cover-delay) + 800ms);
-}
-
-@keyframes cover-rays {
+@keyframes leader-photo-line {
   from {
     opacity: 0;
-    rotate: -20deg;
+    scale: 1.04;
   }
   to {
     opacity: 1;
-    rotate: 0deg;
-  }
-}
-
-@keyframes cover-rise {
-  from {
-    opacity: 0;
-    translate: 0 8cqw;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-
-@keyframes cover-step {
-  from {
-    opacity: 0;
-    translate: 0 7%;
-  }
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-
-@keyframes cover-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* On hover the leader comes a little closer, the name sinks back and the rays turn. */
-.cover-lift {
-  transform-origin: 50% 100%;
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .leader-cover .cover-lift,
-  .leader-cover .cover-name,
-  .leader-cover .cover-rays {
-    transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .leader-cover:hover .cover-lift {
-    transform: translateY(-1.5%) scale(1.03);
-  }
-
-  .leader-cover:hover .cover-name {
-    transform: translateY(6%);
-  }
-
-  .leader-cover:hover .cover-rays {
-    transform: rotate(8deg);
+    scale: 1;
   }
 }
 

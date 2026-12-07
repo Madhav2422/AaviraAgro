@@ -1,5 +1,5 @@
 import Reveal from "@/components/ui/Reveal";
-import LeaderCover, { leaderNumeral } from "../LeaderCover";
+import LeaderPhoto, { leaderNumeral } from "../LeaderPhoto";
 import { leaders } from "../leadersContent";
 import { profilesContent } from "./profilesContent";
 
@@ -32,29 +32,32 @@ export default function Profiles() {
 
       <div className="mt-16 space-y-20 sm:mt-20 lg:space-y-28">
         {leaders.map((leader, index) => {
-          // Every other leader is mirrored, with the cover on the right.
+          // Every other leader is mirrored, with the photo on the right.
           const mirrored = index % 2 === 1;
           const [firstName, ...rest] = leader.name.split(" ");
           return (
-            <Reveal key={leader.name} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
+            <Reveal key={leader.name} className="grid items-center gap-12 lg:grid-cols-12 lg:gap-x-12">
               <div
-                className={`mx-auto w-full max-w-88 sm:max-w-96 lg:col-span-4 lg:max-w-none ${
-                  mirrored ? "lg:col-start-8 lg:row-start-1" : "lg:col-start-2"
+                className={`mx-auto w-full max-w-2xl lg:col-span-7 lg:max-w-none ${
+                  mirrored ? "lg:col-start-6 lg:row-start-1" : ""
                 }`}
               >
-                <LeaderCover
-                  leader={leader}
-                  index={index}
-                  sizes="(min-width: 1024px) 27rem, (min-width: 640px) 27rem, 92vw"
-                  className="shadow-[0_50px_70px_-40px_rgba(20,38,27,0.8)] ring-1 ring-brand-gold/25"
-                />
+                <LeaderPhoto leader={leader} sizes="(min-width: 1024px) 44rem, 92vw" />
               </div>
 
               <div
-                className={`text-center lg:col-span-5 lg:text-left ${
-                  mirrored ? "lg:col-start-2 lg:row-start-1" : "lg:col-start-7"
+                className={`relative isolate text-center lg:col-span-5 lg:text-left ${
+                  mirrored ? "lg:col-start-1 lg:row-start-1" : "lg:col-start-8"
                 }`}
               >
+                {/* The leader's number again, very large and faint, behind the words. */}
+                <span
+                  aria-hidden="true"
+                  style={{ animationDelay: "150ms" }}
+                  className="reveal-up absolute -top-[0.42em] right-0 -z-10 hidden font-display text-[16rem] leading-none text-brand-gold/[0.08] italic select-none lg:block"
+                >
+                  {leaderNumeral(index)}
+                </span>
                 <p
                   style={{ animationDelay: "250ms" }}
                   className="reveal-up flex items-center justify-center gap-4 text-[13px] font-semibold tracking-[0.24em] text-brand-gold-deep uppercase lg:justify-start"

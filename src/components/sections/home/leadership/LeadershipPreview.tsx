@@ -1,5 +1,5 @@
 import Link from "next/link";
-import LeaderCover from "@/components/sections/leadership/LeaderCover";
+import LeaderPhoto, { leaderNumeral } from "@/components/sections/leadership/LeaderPhoto";
 import { leaders } from "@/components/sections/leadership/leadersContent";
 import ArrowIcon from "@/components/ui/ArrowIcon";
 import Reveal from "@/components/ui/Reveal";
@@ -32,22 +32,39 @@ export default function LeadershipPreview() {
         </p>
       </Reveal>
 
-      {/* The leaders' covers side by side, level with each other. */}
+      {/* The leaders side by side, each photo shown whole with a caption below. */}
       <Reveal className="mt-14 sm:mt-16">
         <Link
           href={button.href}
           aria-label={button.label}
-          className="mx-auto grid max-w-80 gap-8 sm:max-w-176 sm:grid-cols-2 sm:gap-10 xl:max-w-200 xl:gap-12"
+          className="mx-auto grid max-w-2xl gap-14 lg:max-w-6xl lg:grid-cols-2 lg:gap-12"
         >
           {leaders.map((leader, index) => (
-            <LeaderCover
-              key={leader.name}
-              leader={leader}
-              index={index}
-              caption
-              sizes="(min-width: 1280px) 27rem, (min-width: 640px) 24rem, 92vw"
-              className="shadow-[0_50px_70px_-40px_rgba(20,38,27,0.8)] ring-1 ring-brand-gold/25"
-            />
+            <figure key={leader.name} className="group">
+              <LeaderPhoto leader={leader} sizes="(min-width: 1024px) 38rem, 92vw" />
+              <figcaption
+                style={{ animationDelay: `${250 + index * 120}ms` }}
+                className="reveal-up mt-9 flex items-center gap-4 sm:gap-5"
+              >
+                <span className="border-r border-brand-gold/40 pr-4 font-display text-[1.75rem] leading-none text-brand-gold italic sm:pr-5 sm:text-[2rem]">
+                  {leaderNumeral(index)}
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-display text-[1.4rem] leading-tight text-brand-ink sm:text-[1.65rem]">
+                    {leader.name}
+                  </span>
+                  <span className="mt-1.5 block text-[12px] font-semibold tracking-[0.24em] text-brand-gold-deep uppercase">
+                    {leader.role}
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="ml-auto grid size-11 shrink-0 place-items-center rounded-full border border-brand-ink/15 text-brand-ink transition-colors duration-300 group-hover:border-brand-green group-hover:bg-brand-green group-hover:text-white"
+                >
+                  <ArrowIcon className="size-4.5 -rotate-45 transition-transform duration-300 group-hover:rotate-0 motion-reduce:transition-none" />
+                </span>
+              </figcaption>
+            </figure>
           ))}
         </Link>
         <div style={{ animationDelay: "500ms" }} className="reveal-up mt-14 text-center">

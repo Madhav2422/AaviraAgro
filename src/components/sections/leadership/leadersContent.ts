@@ -1,18 +1,14 @@
 // The year the journey began. The Leadership page counts the years from here.
 export const since = 2016;
 
-// The line at the top right of each leader's cover. {year} becomes the year above.
-export const coverLine = "Since {year}";
-
 export type Leader = {
   name: string;
   role: string;
   bio: string;
   // A few words for what each one looks after, shown as small tags.
   focus: string[];
-  // The leader stands in front of their first name on a deep green cover. The photo must be a
-  // cut-out: the person on a see-through background (a PNG or WebP), from just above the head
-  // down to the waist. Without a photo, the cover shows the leader's name in gold instead.
+  // Shown whole in a wide frame, so use a landscape photo in the 3:2 shape, like 1280 x 853.
+  // Without a photo, the frame shows the leader's name in gold instead.
   photo?: { src: string; alt: string };
 };
 
@@ -34,7 +30,7 @@ export const leaders: Leader[] = [
     focus: ["Growth", "Partnerships", "Trade"],
     photo: {
       src: "/images/leadership/rahul-dongardive.webp",
-      alt: "Rahul Dongardive, Co-Founder of Avvira Agro Industries",
+      alt: "Rahul Dongardive, Co-Founder of Avvira Agro Industries, at his desk in the Avvira office",
     },
   },
 ];

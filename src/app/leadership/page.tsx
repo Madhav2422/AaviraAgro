@@ -6,7 +6,7 @@ import Profiles from "@/components/sections/leadership/profiles/Profiles";
 export const metadata: Metadata = {
   title: "Our Leadership | Avvira Agro Industries",
   description:
-    "Meet Priyanka Dongardive, Director, and Rahul Dongardive, Co-Founder, who have led Avvira Agro Industries since 2016.",
+    "Meet Rahul Dongardive, Founder, and Priyanka Dongardive, Co-Founder, who have led Avvira Agro Industries since 2016.",
 };
 
 export default function LeadershipPage() {

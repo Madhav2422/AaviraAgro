@@ -16,21 +16,21 @@ export type Leader = {
 // same order.
 export const leaders: Leader[] = [
   {
-    name: "Priyanka Dongardive",
-    role: "Director",
-    bio: "Priyanka leads the day-to-day running of Avvira. She keeps quality, people and processes on track, so every order leaves exactly as promised.",
-    focus: ["Operations", "Quality", "Team"],
-    // Add her photo here when it is ready, like Rahul's below:
-    // photo: { src: "/images/leadership/priyanka-dongardive.webp", alt: "Priyanka Dongardive, Director of Avvira Agro Industries" },
-  },
-  {
     name: "Rahul Dongardive",
-    role: "Co-Founder",
-    bio: "Rahul co-founded Avvira in 2016 with a clear aim: an agro business that growers and buyers can both rely on. He leads the company's growth and its trade partnerships.",
+    role: "Founder",
+    bio: "Rahul founded Avvira in 2016 with a clear aim: an agro business that growers and buyers can both rely on. He leads the company's growth and its trade partnerships.",
     focus: ["Growth", "Partnerships", "Trade"],
     photo: {
       src: "/images/leadership/rahul-dongardive.webp",
-      alt: "Rahul Dongardive, Co-Founder of Avvira Agro Industries, at his desk in the Avvira office",
+      alt: "Rahul Dongardive, Founder of Avvira Agro Industries, at his desk in the Avvira office",
     },
+  },
+  {
+    name: "Priyanka Dongardive",
+    role: "Co-Founder",
+    bio: "Priyanka leads the day-to-day running of Avvira. She keeps quality, people and processes on track, so every order leaves exactly as promised.",
+    focus: ["Operations", "Quality", "Team"],
+    // Add her photo here when it is ready, like Rahul's above:
+    // photo: { src: "/images/leadership/priyanka-dongardive.webp", alt: "Priyanka Dongardive, Co-Founder of Avvira Agro Industries" },
   },
 ];

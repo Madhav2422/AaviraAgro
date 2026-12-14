@@ -10,7 +10,7 @@ import { chapterAt, type Chapter } from "./voyageTimeline";
 const { eyebrow, heading, text, hint, castOff, dusk, night, arrival, stops } = voyageContent;
 
 const FULL_FRAME_SECONDS = 1 / 45;
-const EMBLEM_SRC = "/images/avvira-emblem-color.svg";
+const EMBLEM_SRC = "/images/avvira-emblem.webp";
 
 function captionOf(chapter: Chapter) {
   switch (chapter.kind) {

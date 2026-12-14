@@ -180,7 +180,8 @@ body {
    table, one full turn every 5s.
    Change the 5s to make it faster or slower. */
 .logo-coin-spin {
-  transform-origin: 50.46% 50.37%;
+  /* The coin picture is a square around the coin, so its middle is the coin's middle. */
+  transform-origin: 50% 50%;
   animation: coin-spin 5s linear infinite;
 }
 
@@ -262,17 +263,17 @@ body {
   translate: 0 calc(var(--unit) * 0.45);
 }
 
-/* The Avvira logo in its own colours, behind the name. The 0.519 is half the logo's height
-   over its width. */
+/* The Avvira logo, the same emblem as everywhere else, standing behind the name. The 0.516 is half
+   the logo's height over its width. */
 .sunrise-logo {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: url("/images/avvira-emblem-color.svg");
+  background-image: url("/images/avvira-emblem.webp");
   background-repeat: no-repeat;
   background-size: var(--emblem-width) auto;
   background-position: calc(50% + var(--sun-shift) * 1cqw)
-    calc(100% + var(--emblem-width) * 0.519 - var(--emblem-lift) + var(--emblem-drop));
+    calc(100% + var(--emblem-width) * 0.516 - var(--emblem-lift) + var(--emblem-drop));
 }
 
 .sunrise-glow,

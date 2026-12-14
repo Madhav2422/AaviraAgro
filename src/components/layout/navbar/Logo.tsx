@@ -9,44 +9,39 @@ type LogoProps = {
   turningCoin?: boolean;
 };
 
-// The emblem is two pictures: the ring of wheat, leaf and arrow, and the coin on its own
-// under it, so the coin can turn. COIN is where the coin sits, in pixels of the emblem. The
-// turning coin is drawn perfectly round, so it does not wobble as it goes.
-const EMBLEM = { width: 213, height: 221 };
-const COIN = { left: 57, top: 46, width: 130, height: 134 };
+// The Avvira emblem, cut from the same picture used everywhere on the site, in two pieces so
+// the coin can turn: the ring of wheat, leaf and arrow, and the coin on its own under it.
+// EMBLEM and COIN are in pixels of the full-size emblem (avvira-emblem.webp).
+const EMBLEM = { width: 1623, height: 1675 };
+const COIN = { left: 436, top: 355, size: 983 };
 const coinBox: CSSProperties = {
   left: `${(COIN.left / EMBLEM.width) * 100}%`,
   top: `${(COIN.top / EMBLEM.height) * 100}%`,
-  width: `${(COIN.width / EMBLEM.width) * 100}%`,
-  height: `${(COIN.height / EMBLEM.height) * 100}%`,
+  width: `${(COIN.size / EMBLEM.width) * 100}%`,
+  height: `${(COIN.size / EMBLEM.height) * 100}%`,
 };
-const coinSrc = "/images/avvira-emblem-coin.png";
 
 export default function Logo({ onDark = false, turningCoin = false }: LogoProps) {
   return (
     <Link href="/" className="flex w-fit items-center gap-3">
       {/* Change the logo size here: h-14 on phones, xl:h-16 on desktop. */}
-      <span className="relative block aspect-[213/221] h-14 shrink-0 xl:h-16">
+      <span className="relative block aspect-[1623/1675] h-14 shrink-0 xl:h-16">
         <span style={coinBox} className="absolute">
-          {turningCoin ? (
-            <Image
-              src="/images/avvira-emblem-coin-spin.svg"
-              alt=""
-              width={COIN.width}
-              height={COIN.height}
-              loading="eager"
-              className="logo-coin-spin size-full"
-            />
-          ) : (
-            <Image src={coinSrc} alt="" width={COIN.width} height={COIN.height} loading="eager" className="size-full" />
-          )}
+          <Image
+            src="/images/avvira-emblem-coin.webp"
+            alt=""
+            width={194}
+            height={194}
+            loading="eager"
+            className={`size-full ${turningCoin ? "logo-coin-spin" : ""}`}
+          />
         </span>
         {/* The ring lies over the coin, so the leaf stays in front of it. */}
         <Image
-          src="/images/avvira-emblem-ring.png"
+          src="/images/avvira-emblem-ring.webp"
           alt=""
-          width={EMBLEM.width}
-          height={EMBLEM.height}
+          width={320}
+          height={330}
           loading="eager"
           className="absolute inset-0 size-full"
         />

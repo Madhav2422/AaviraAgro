@@ -5,9 +5,10 @@ import { cargoOnShip } from "@/components/sections/import-export/cargo";
 import { drawShip } from "@/components/sections/import-export/voyage/voyageArt";
 
 const SHIP_LENGTH = 1380;
+const EMBLEM_SRC = "/images/avvira-emblem.webp";
 
 // A small version of the Import & Export page: the same ship, sailing across the
-// page as the visitor scrolls past, with the sun low behind it.
+// page as the visitor scrolls past, with the Avvira logo rising behind it like a low sun.
 export default function TradeShip() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -31,6 +32,26 @@ export default function TradeShip() {
     let frameId = 0;
     let inView = false;
     let cancelled = false;
+
+    // The logo stands in for the sun. It is copied once at the size it is drawn, so the big
+    // picture is not shrunk again on every frame; the copy is made again when the size changes.
+    const emblem = new Image();
+    let emblemReady = false;
+    let emblemPicture: HTMLCanvasElement | null = null;
+    const emblemAt = (across: number) => {
+      const pictureWidth = Math.round(across * pixelRatio);
+      if (emblemPicture?.width === pictureWidth) return emblemPicture;
+      const picture = document.createElement("canvas");
+      picture.width = pictureWidth;
+      picture.height = Math.round((pictureWidth * emblem.naturalHeight) / emblem.naturalWidth);
+      const art = picture.getContext("2d");
+      if (art) {
+        art.imageSmoothingQuality = "high";
+        art.drawImage(emblem, 0, 0, picture.width, picture.height);
+      }
+      emblemPicture = picture;
+      return picture;
+    };
 
     const resize = () => {
       pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
@@ -69,11 +90,21 @@ export default function TradeShip() {
       ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
-      // The low sun and its fine rays, the same ones as in the footer.
+      // The Avvira logo in place of the low sun, with its soft glow and fine rays, the same
+      // rays as in the footer.
       const sunX = width * 0.5;
-      const sunY = water - height * 0.08;
-      const radius = height * 0.42;
-      const reach = radius * 2.9;
+      // The whole logo sits in the sky, just resting on the container tops like a rising sun,
+      // with room above it so nothing is cut off at the top.
+      const sunY = height * 0.3;
+      const radius = height * 0.19;
+      const reach = radius * 3.6;
+
+      const glow = ctx.createRadialGradient(sunX, sunY, radius * 0.6, sunX, sunY, radius * 1.55);
+      glow.addColorStop(0, "rgba(240, 180, 90, 0.3)");
+      glow.addColorStop(1, "rgba(240, 180, 90, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, width, height);
+
       const rays = ctx.createRadialGradient(sunX, sunY, radius, sunX, sunY, reach);
       rays.addColorStop(0, "rgba(190, 132, 40, 0.34)");
       rays.addColorStop(1, "rgba(190, 132, 40, 0)");
@@ -87,13 +118,11 @@ export default function TradeShip() {
       }
       ctx.stroke();
 
-      const disc = ctx.createLinearGradient(0, sunY - radius, 0, sunY + radius);
-      disc.addColorStop(0, "#f8e4aa");
-      disc.addColorStop(1, "#e2aa42");
-      ctx.fillStyle = disc;
-      ctx.beginPath();
-      ctx.arc(sunX, sunY, radius, 0, Math.PI * 2);
-      ctx.fill();
+      if (emblemReady && emblem.naturalWidth && emblem.naturalHeight) {
+        const across = radius * 2;
+        const down = (across * emblem.naturalHeight) / emblem.naturalWidth;
+        ctx.drawImage(emblemAt(across), sunX - across / 2, sunY - down / 2, across, down);
+      }
 
       waves(water - 16 * scale, "#2f6a58", 2, 200);
 
@@ -127,6 +156,16 @@ export default function TradeShip() {
       }
     });
 
+    emblem.src = EMBLEM_SRC;
+    emblem.decode().then(
+      () => {
+        if (cancelled) return;
+        emblemReady = true;
+        if (width) draw();
+      },
+      () => {},
+    );
+
     document.fonts.ready.then(() => {
       if (cancelled) return;
       resize();
@@ -147,7 +186,8 @@ export default function TradeShip() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="mt-8 block h-[clamp(15rem,34vw,28rem)] w-full font-sans"
+      // The top edge fades out so the rays melt into the page instead of ending in a line.
+      className="mt-4 block h-[clamp(20rem,46vw,38rem)] w-full font-sans [mask-image:linear-gradient(to_bottom,transparent,black_12%)]"
     />
   );
 }
